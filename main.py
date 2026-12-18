@@ -1,17 +1,25 @@
-"""Write the entry for this make.fun bounty to /output/entry.txt."""
+"""A fill-in cold-email subject formula plus its filled example."""
 
-import os
+from pathlib import Path
 
-ENTRY = 'Formula: [Name], saw [trigger]: [result] for [peer] without [pain]?\nExample: Maya, saw Northside opened Saturdays: 31% fewer no-shows for clinics without extra front-desk calls?'
-MAX_CHARS = 280
+FORMULA = "Formula: [Name], saw [trigger]: [result] for [peer] without [pain]?"
+EXAMPLE = (
+    "Example: Maya, saw Northside opened Saturdays: 31% fewer no-shows "
+    "for clinics without extra front-desk calls?"
+)
+# The example mirrors the formula slot for slot: name, trigger, result, peer, pain.
+ENTRY = FORMULA + "\n" + EXAMPLE
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= MAX_CHARS, f"entry is {len(ENTRY)} chars"
-    assert ENTRY == ENTRY.strip(), "entry must not carry padding"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    total_words = len(ENTRY.split())
+    if total_words >= 40:
+        raise ValueError(f"entry is {total_words} words, must stay under 40")
+    if len(ENTRY) > 280:
+        raise ValueError(f"entry is {len(ENTRY)} characters, over the 280 cap")
+    out_file = Path("/output/entry.txt")
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
